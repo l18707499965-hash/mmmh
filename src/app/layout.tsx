@@ -1,57 +1,93 @@
 import type { Metadata } from 'next';
 import './globals.css';
+import { Header } from '@/components/site/Header';
+import { Footer } from '@/components/site/Footer';
+import { BaiduTongji } from '@/components/analytics/BaiduTongji';
+import {
+  OrganizationLd,
+  WebsiteLd,
+  SoftwareApplicationLd,
+} from '@/components/seo/JsonLd';
+import { BRAND, SLOGAN } from '@/lib/site';
 
 export const metadata: Metadata = {
   title: {
-    default: '新应用 | 扣子编程',
-    template: '%s | 扣子编程',
+    default: `${BRAND}_${SLOGAN}`,
+    // 子页面通过 createMetadata 自行生成「迷妹漫画_xxx」绝对标题，
+    // 此处使用 %s 避免品牌词被重复追加
+    template: '%s',
   },
+  metadataBase: new URL(
+    process.env.COZE_PROJECT_DOMAIN_DEFAULT
+      ? `https://${process.env.COZE_PROJECT_DOMAIN_DEFAULT}`
+      : 'http://localhost:5000',
+  ),
   description:
-    '扣子编程是一款一站式云端 Vibe Coding 开发平台。通过对话轻松构建智能体、工作流和网站，实现从创意到上线的无缝衔接。',
+    '迷妹漫画（mimei.app）是专为二次元迷妹打造的免费漫画阅读 App，汇聚恋爱、校园、少女、热血、日漫、韩漫等海量漫画资源，支持在线阅读、离线下载、每日更新，安卓 APK 官网免费下载。',
   keywords: [
-    '扣子编程',
-    'Coze Code',
-    'Vibe Coding',
-    'AI 编程',
-    '智能体搭建',
-    '工作流搭建',
-    '网站搭建',
-    '网站部署',
-    '全栈开发',
-    'AI 工程师',
+    '迷妹漫画',
+    '迷妹漫画app',
+    '迷妹漫画下载',
+    '迷妹漫画官网',
+    '迷妹漫画apk',
+    'mimei',
+    'mimei.app',
+    '免费漫画',
+    '漫画app',
+    '漫画阅读器',
+    '在线漫画',
+    '离线漫画',
+    '二次元漫画',
+    '少女漫画',
+    '恋爱漫画',
+    '漫画大全',
+    '安卓漫画软件',
   ],
-  authors: [{ name: 'Coze Code Team', url: 'https://code.coze.cn' }],
-  generator: 'Coze Code',
-  // icons: {
-  //   icon: '',
-  // },
+  applicationName: BRAND,
+  authors: [{ name: BRAND, url: 'https://mimei.app' }],
+  generator: 'Next.js',
+  icons: {
+    icon: [
+      { url: '/favicon.ico' },
+      { url: '/favicon-32x32.png', sizes: '32x32', type: 'image/png' },
+      { url: '/favicon-16x16.png', sizes: '16x16', type: 'image/png' },
+    ],
+    apple: [{ url: '/apple-icon.png', sizes: '180x180' }],
+  },
+  manifest: '/manifest.webmanifest',
+  formatDetection: {
+    telephone: false,
+    email: false,
+    address: false,
+  },
   openGraph: {
-    title: '扣子编程 | 你的 AI 工程师已就位',
+    title: `${BRAND}_${SLOGAN}`,
     description:
-      '我正在使用扣子编程 Vibe Coding，让创意瞬间上线。告别拖拽，拥抱心流。',
-    url: 'https://code.coze.cn',
-    siteName: '扣子编程',
+      '迷妹漫画 App——海量少女/恋爱/校园/热血漫画免费看，在线阅读、离线下载、每日更新。点击获取安卓 APK 下载地址。',
+    siteName: BRAND,
     locale: 'zh_CN',
     type: 'website',
-    // images: [
-    //   {
-    //     url: '',
-    //     width: 1200,
-    //     height: 630,
-    //     alt: '扣子编程 - 你的 AI 工程师',
-    //   },
-    // ],
+    images: [
+      {
+        url: '/og-cover.png',
+        width: 1200,
+        height: 630,
+        alt: '迷妹漫画 - 免费漫画阅读 App',
+      },
+    ],
   },
-  // twitter: {
-  //   card: 'summary_large_image',
-  //   title: 'Coze Code | Your AI Engineer is Here',
-  //   description:
-  //     'Build and deploy full-stack applications through AI conversation. No env setup, just flow.',
-  //   // images: [''],
-  // },
   robots: {
     index: true,
     follow: true,
+    googleBot: {
+      index: true,
+      follow: true,
+      'max-image-preview': 'large',
+      'max-snippet': -1,
+    },
+  },
+  other: {
+    'applicable-device': 'pc,mobile',
   },
 };
 
@@ -61,9 +97,21 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en">
-      <body className={`antialiased`}>
-        {children}
+    <html lang="zh-CN">
+      <body className="min-h-screen bg-paper text-ink antialiased">
+        <a
+          href="#main"
+          className="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-4 focus:z-[60] focus:rounded-xl focus:border-2 focus:border-ink focus:bg-brand focus:px-4 focus:py-2 focus:font-display"
+        >
+          跳转到主要内容
+        </a>
+        <Header />
+        <main id="main">{children}</main>
+        <Footer />
+        <BaiduTongji />
+        <OrganizationLd />
+        <WebsiteLd />
+        <SoftwareApplicationLd />
       </body>
     </html>
   );

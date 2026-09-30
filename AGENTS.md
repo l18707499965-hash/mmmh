@@ -1,65 +1,74 @@
-# 项目上下文
+# AGENTS.md — 迷妹漫画官网
 
-### 版本技术栈
+## 项目概览
 
-- **Framework**: Next.js 16 (App Router)
-- **Core**: React 19
-- **Language**: TypeScript 5
-- **UI 组件**: shadcn/ui (基于 Radix UI)
-- **Styling**: Tailwind CSS 4
+「迷妹漫画」（mimei.app）漫画阅读 App 的多页面 SEO 官网。基于 Next.js App Router 构建，全站只有一个转化动作：点击「获取下载地址」下载安卓 APK。
 
-## 目录结构
+- **Framework**: Next.js 16 (App Router) / React 19 / TypeScript 5 (strict)
+- **UI**: shadcn/ui（`src/components/ui/`）+ Tailwind CSS 4
+- **设计语言**：漫画杂志风（暖黄 `#FFC52E` + 墨色描边 + 硬投影 + 网点纹理），详见 `DESIGN.md`
 
-```
-├── public/                 # 静态资源
-├── scripts/                # 构建与启动脚本
-│   ├── build.sh            # 构建脚本
-│   ├── dev.sh              # 开发环境启动脚本
-│   ├── prepare.sh          # 预处理脚本
-│   └── start.sh            # 生产环境启动脚本
-├── src/
-│   ├── app/                # 页面路由与布局
-│   ├── components/ui/      # Shadcn UI 组件库
-│   ├── hooks/              # 自定义 Hooks
-│   ├── lib/                # 工具库
-│   │   └── utils.ts        # 通用工具函数 (cn)
-│   └── server.ts           # 自定义服务端入口
-├── next.config.ts          # Next.js 配置
-├── package.json            # 项目依赖管理
-└── tsconfig.json           # TypeScript 配置
+## 常用命令（均用 pnpm）
+
+```bash
+pnpm install        # 安装依赖
+pnpm dev            # 开发（沙箱中由 scripts/dev.sh 启动，端口取 $DEPLOY_RUN_PORT）
+pnpm lint --quiet   # ESLint
+pnpm ts-check       # tsc 类型检查（见 package.json scripts）
+pnpm build          # 生产构建
 ```
 
-- 项目文件（如 app 目录、pages 目录、components 等）默认初始化到 `src/` 目录下。
+> 验证/测试一律使用 `test_run` 工具，不要手动 curl localhost 或直接跑构建脚本。
 
-## 包管理规范
+## 目录结构与定位
 
-**仅允许使用 pnpm** 作为包管理器，**严禁使用 npm 或 yarn**。
-**常用命令**：
-- 安装依赖：`pnpm add <package>`
-- 安装开发依赖：`pnpm add -D <package>`
-- 安装所有依赖：`pnpm install`
-- 移除依赖：`pnpm remove <package>`
+```
+├── public/
+│   ├── logo.svg / logo-192.png / logo-512.png   # 品牌图标（SVG 为源文件）
+│   ├── og-cover.png                             # 1200×630 社交分享封面
+│   └── manifest.webmanifest                     # PWA manifest
+├── scripts/
+│   ├── gen-icons.mjs                            # 由 public/logo.svg 生成全套 PNG/ICO
+│   └── og-cover.svg                             # OG 封面 SVG 源文件
+└── src/
+    ├── app/
+    │   ├── layout.tsx        # 根布局：header/footer/百度统计/全局 JSON-LD/metadataBase
+    │   ├── page.tsx          # 首页 /
+    │   ├── features/page.tsx # 功能特点
+    │   ├── library/page.tsx  # 漫画书库（封面墙+榜单）
+    │   ├── faq/page.tsx      # 常见问题（FAQPage JSON-LD）
+    │   ├── download/page.tsx # 下载安装（步骤+应用信息）
+    │   ├── privacy/page.tsx  # 隐私政策
+    │   ├── not-found.tsx     # 404
+    │   ├── robots.ts         # /robots.txt（含 sitemap 指向）
+    │   ├── sitemap.ts        # /sitemap.xml
+    │   ├── favicon.ico, favicon-*.png, apple-icon.png, icon-*.png
+    │   └── globals.css       # Design tokens / 漫画组件样式 / 动效
+    ├── components/
+    │   ├── ui/               # shadcn/ui
+    │   ├── site/             # Header, Footer, DownloadButton, PhoneMockup,
+    │   │                     # PageHero, Reveal, FeatureIcon, FaqAccordion
+    │   ├── seo/JsonLd.tsx    # 全部 JSON-LD 结构化数据组件
+    │   └── analytics/BaiduTongji.tsx
+    └── lib/
+        ├── site.ts           # 品牌词/APK 链接/统计 ID/导航/域名（唯一事实源）
+        ├── seo.ts            # createMetadata()：品牌词前置标题 + TDK + canonical
+        ├── content.ts        # FAQ/功能/分类/评价 共享文案数据
+        └── utils.ts
+```
 
-## 开发规范
+## SEO 规范（重要）
 
-### 编码规范
+1. **标题规则**：品牌词必须在最前，格式 `迷妹漫画_页面名_长尾关键词`。统一通过 `src/lib/seo.ts` 的 `createMetadata()` 生成；layout title template 为 `%s`，禁止再加品牌前缀，否则会重复。
+2. **每个页面必须**：独立 description、keywords、canonical（`alternates.canonical`）、面包屑（可视 + BreadcrumbList JSON-LD）。
+3. **结构化数据**：Organization / WebSite / SoftwareApplication（含 `downloadUrl`）全局注入；首页与 FAQ 页注入 FAQPage；各子页面注入 BreadcrumbList。
+4. **robots / sitemap**：robots.ts 声明百度/必应/谷歌/搜狗/360 蜘蛛并指向 sitemap；sitemap.ts 输出全部 6 个页面，含 priority、changefreq、lastmod、zh-CN hreflang。
+5. **素材更新**：改 logo 编辑 `public/logo.svg` 后跑 `node scripts/gen-icons.mjs` 重新生成所有尺寸；OG 封面改 `scripts/og-cover.svg` 后用 sharp 转 PNG。
 
-- 默认按 TypeScript `strict` 心智写代码；优先复用当前作用域已声明的变量、函数、类型和导入，禁止引用未声明标识符或拼错变量名。
-- 禁止隐式 `any` 和 `as any`；函数参数、返回值、解构项、事件对象、`catch` 错误在使用前应有明确类型或先完成类型收窄，并清理未使用的变量和导入。
+## 开发约束
 
-### next.config 配置规范
-
-- 配置的路径不要写死绝对路径，必须使用 path.resolve(__dirname, ...)、import.meta.dirname 或 process.cwd() 动态拼接。
-
-### Hydration 问题防范
-
-1. 严禁在 JSX 渲染逻辑中直接使用 typeof window、Date.now()、Math.random() 等动态数据。**必须使用 'use client' 并配合 useEffect + useState 确保动态内容仅在客户端挂载后渲染**；同时严禁非法 HTML 嵌套（如 <p> 嵌套 <div>）。
-2. **禁止使用 head 标签**，优先使用 metadata，详见文档：https://nextjs.org/docs/app/api-reference/functions/generate-metadata
-   1. 三方 CSS、字体等资源可在 `globals.css` 中顶部通过 `@import` 引入或使用 next/font
-   2. preload, preconnect, dns-prefetch 通过 ReactDOM 的 preload、preconnect、dns-prefetch 方法引入
-   3. json-ld 可阅读 https://nextjs.org/docs/app/guides/json-ld
-
-## UI 设计与组件规范 (UI & Styling Standards)
-
-- 模板默认预装核心组件库 `shadcn/ui`，位于`src/components/ui/`目录下
-- Next.js 项目**必须默认**采用 shadcn/ui 组件、风格和规范，**除非用户指定用其他的组件和规范。**
+- 仅使用 pnpm；TS strict，禁止隐式 any / as any（确需类型收窄用守卫或泛型 ref）。
+- 禁止在 JSX 中直接用 `Date.now()` / `Math.random()` 等动态值；客户端交互组件加 `'use client'`。
+- 禁止使用 `<head>`，三方资源在 `globals.css` 顶部 `@import` 或用 next/script、next/font。
+- 端口与域名一律从 `$DEPLOY_RUN_PORT`、`$COZE_PROJECT_DOMAIN_DEFAULT` 读取，禁止硬编码。
+- 除「获取下载地址」CTA（指向 `APK_URL`）外，不新增其他下载/注册/付费按钮。

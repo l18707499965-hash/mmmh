@@ -1,0 +1,24 @@
+{
+  "name": "迷妹漫画 - 免费漫画阅读 App",
+  "short_name": "迷妹漫画",
+  "description": "专为二次元迷妹打造的免费漫画阅读器，海量少女/恋爱/校园漫画在线看、离线下载。",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#FFF8EC",
+  "theme_color": "#FFC52E",
+  "lang": "zh-CN",
+  "icons": [
+    {
+      "src": "/logo-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/logo-512.png",
+      "sizes": 512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}

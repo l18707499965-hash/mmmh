@@ -1,0 +1,42 @@
+<svg width="1200" height="630" viewBox="0 0 1200 630" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <pattern id="dots" width="26" height="26" patternUnits="userSpaceOnUse">
+      <circle cx="3" cy="3" r="2.4" fill="#1f1a17" fill-opacity="0.08"/>
+    </pattern>
+  </defs>
+
+  <rect width="1200" height="630" fill="#FFF8EC"/>
+  <rect width="1200" height="630" fill="url(#dots)"/>
+
+  <!-- sticker cards -->
+  <rect x="920" y="90" width="190" height="250" rx="26" fill="#FFD3DE" stroke="#1f1a17" stroke-width="5" transform="rotate(8 1015 215)"/>
+  <rect x="975" y="360" width="170" height="220" rx="26" fill="#CDEAFE" stroke="#1f1a17" stroke-width="5" transform="rotate(-7 1060 470)"/>
+
+  <!-- logo badge -->
+  <rect x="90" y="96" width="118" height="118" rx="28" fill="#FFC52E" stroke="#1f1a17" stroke-width="5"/>
+  <text x="149" y="185" text-anchor="middle"
+        font-family="'WenQuanYi Micro Hei',sans-serif"
+        font-size="62" font-weight="900" fill="#1f1a17">迷</text>
+
+  <text x="236" y="190"
+        font-family="'WenQuanYi Micro Hei',sans-serif"
+        font-size="92" font-weight="900" fill="#1f1a17">迷妹漫画</text>
+
+  <text x="94" y="330"
+        font-family="'WenQuanYi Micro Hei',sans-serif"
+        font-size="44" font-weight="700" fill="#3d342b">追更少女漫，一本就够甜</text>
+
+  <text x="94" y="404"
+        font-family="'WenQuanYi Micro Hei',sans-serif"
+        font-size="28" fill="#6b5d4f">海量少女恋爱 · 校园青春 · 热血奇幻漫画 · 免费看 / 离线下载 / 每日更新</text>
+
+  <!-- CTA pill -->
+  <rect x="92" y="470" width="360" height="86" rx="22" fill="#FFC52E" stroke="#1f1a17" stroke-width="5"/>
+  <text x="272" y="526" text-anchor="middle"
+        font-family="'WenQuanYi Micro Hei',sans-serif"
+        font-size="36" font-weight="900" fill="#1f1a17">获取下载地址</text>
+
+  <text x="94" y="592"
+        font-family="Arial,sans-serif"
+        font-size="24" font-weight="700" fill="#6b5d4f">mimei.app · 安卓 APK 官方直链 · 免费使用</text>
+</svg>
