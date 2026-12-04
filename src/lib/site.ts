@@ -3,7 +3,7 @@ export const BRAND_EN = 'mimei.app';
 export const SLOGAN = '专为二次元迷妹打造的免费漫画阅读器';
 
 export const APK_URL =
-  'https://bos.liao-hai.chat/manhua/%E8%BF%B7%E5%A6%B9%E6%BC%AB%E7%94%BB.apk';
+  'https://bos.liao-hai.chat/manhua/%e8%bf%b7%e5%a6%b9%e6%bc%ab%e7%94%bb.apk';
 
 export const BAIDU_TONGJI_ID = '20070a63101e3c309a6b0c3f5ec8bc3c';
 
